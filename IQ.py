@@ -13,7 +13,7 @@ class IQ():
                  fc=0.1,
                  order=2,
                  V2Hz = 44.77e6,
-                 drive_channel=3,):
+                 drive_channel=3):
         if type(data_path)==str:
             data_path = pathlib.Path(data_path)
         if data_path.suffix=='.npy':
@@ -28,7 +28,7 @@ class IQ():
         self.__c = 299792458
         self.data = np.load(self.data_file)
         self.t = self.data['Time (s)']
-        self.__getParams()
+        self.__getParams(drive_channel=drive_channel)
         self.__demodulate(test_channel=test_channel, ref_channel=ref_channel, units=units)
         self.__getIQ(order=order, fc=fc)
         self.set_V2Hz(V2Hz)
