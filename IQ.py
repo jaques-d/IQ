@@ -12,7 +12,8 @@ class IQ():
                  units='cyc',
                  fc=0.1,
                  order=2,
-                 V2Hz = 44.77e6):
+                 V2Hz = 44.77e6,
+                 drive_channel=3,):
         if type(data_path)==str:
             data_path = pathlib.Path(data_path)
         if data_path.suffix=='.npy':
@@ -32,7 +33,7 @@ class IQ():
         self.__getIQ(order=order, fc=fc)
         self.set_V2Hz(V2Hz)
 
-    def __getParams(self):
+    def __getParams(self, drive_channel):
         self.__fs_flag = False
         self.__f_mod_flag = False
         self.__V_mod_flag=False
@@ -42,7 +43,7 @@ class IQ():
             if 'Acquisition rate' in line:
                 self.fs = float(line.split(' ')[4])
                 self.__fs_flag = True
-            if 'Output 3' in line:
+            if f'Output {drive_channel}' in line:
                 token = line.split(',')
                 if token[2].split(' ')[2]=='mVpp':
                     A = 1e-3
